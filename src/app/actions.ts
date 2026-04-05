@@ -10,7 +10,7 @@ export async function sendEmailAction(formData: FormData) {
   const message = formData.get("message") as string;
   const company = formData.get("company") as string;
   const category = formData.get("job_category") as string;
-  const file = formData.get("attachment") as File;
+  const file = formData.get("attachment") as File | null;
 
   // 1. Create a more robust transporter configuration
   const transporter = nodemailer.createTransport({
